@@ -1,0 +1,904 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DreamHome Finder</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/ui-lightness/jquery-ui.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .navbar {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .welcome-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .welcome-section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-section p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        #timeButton {
+            background-color: #3498db;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        #timeButton:hover {
+            background-color: #2980b9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        #timeButton:active {
+            transform: translateY(0);
+        }
+        
+        #time {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #27ae60;
+            margin-top: 20px;
+            min-height: 30px;
+        }
+        
+        .facetPanel {
+            background-image: url('images/luxury-home-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin-top: 20px;
+            padding: 80px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            color: white;
+            text-align: center;
+            position: relative;
+            min-height: 400px;
+        }
+        
+        .facetPanel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            z-index: 1;
+        }
+        
+        .facetPanel h3,
+        .facetPanel p {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .facetPanel h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        
+        .facetPanel p {
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            z-index: 3;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .nav-button:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        
+        .nav-left {
+            left: 20px;
+        }
+        
+        .nav-right {
+            right: 20px;
+        }
+        
+        .search-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .suggestions-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .suggestion-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s ease;
+        }
+        
+        .suggestion-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .suggestion-address {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .suggestion-text {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .highlight {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+        
+        .content-layout {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            width: 300px;
+            flex-shrink: 0;
+        }
+        
+        .filters-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        
+        .filters-container h4 {
+            color: #2c3e50;
+            margin: 20px 0 10px 0;
+            font-size: 1.1rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        .filters-container h4:first-child {
+            margin-top: 0;
+        }
+        
+        .results-area {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .searchResults__result {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .searchResults__result:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .searchResults__result {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+        }
+        
+        .searchResults__result h4 {
+            margin-top: 0px;
+            text-transform: uppercase;
+            color: #333;
+            font-size: 20px;
+        }
+
+        .searchResults__result .resultDescription {
+            margin: 0.5em 0 0 0;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .searchResults__result img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .col-xs-12.col-sm-3.col-md-3.result_img {
+            flex-shrink: 0;
+        }
+        
+        .col-xs-12.col-sm-9.col-md-9 {
+            flex: 1;
+        }
+        
+        
+        .searchResults__result .resultDescription {
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .pager {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+        }
+        
+        .pager button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .pager button:hover {
+            background: #2980b9;
+        }
+        
+        .pager button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .pager .page-info {
+            margin: 0 15px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a class="navbar-brand" href="#">DreamHome Finder</a>
+            <div class="navbar-right">
+                <button id="timeButton">Show Current Time</button>
+                </div>
+            </div>
+        </nav>
+    
+    <div class="main-content">
+        <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-container">
+            <div id="searchBox"></div>
+            <div id="suggestions" class="suggestions-dropdown"></div>
+        </div>
+    </div>
+        
+        <!-- Filters and Results Section -->
+        <div class="content-layout">
+            <!-- Sidebar with Filters -->
+            <div class="sidebar">
+                <div class="facetPanel">
+                    <button class="nav-button nav-left" id="prevImage">‹</button>
+                    <button class="nav-button nav-right" id="nextImage">›</button>
+                    <h3>Search Filters</h3>
+                    <p>Use the filters below to narrow down your home search</p>
+                </div>
+                
+                <div class="filters-container">
+                    <h4>Property Details</h4>
+                    <div id="bedsFacet"></div>
+                    <div id="bathsFacet"></div>
+                    <div id="sqftFacet"></div>
+                    <div id="priceFacet"></div>
+                    <div id="daysOnMarketFacet"></div>
+                    
+                    <h4>Property Type</h4>
+                    <div id="statusFacet"></div>
+                    <div id="typeFacet"></div>
+                    
+                    <h4>Location</h4>
+                    <div id="cityFacet"></div>
+                    <div id="regionFacet"></div>
+                    <div id="postCodeFacet"></div>
+                    
+                    <h4>Features</h4>
+                    <div id="tagsFacet"></div>
+                    
+                    <div id="clearFilters"></div>
+                </div>
+            </div>
+            
+            <!-- Results Area -->
+            <div class="results-area">
+                <div id="results"></div>
+                <div id="pager"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <!-- Using direct Azure Search REST API instead of problematic library -->
+<script>
+        // Azure Search Configuration
+        const serviceName = "eberlefl25mis521";
+        const dnsSuffix = "search.windows.net";
+        const indexName = "realestate-us-sample-index";
+        const apiKey = "dtvktGEXpCOm5yDDbzkhXrnoyrl7j3xnrb73NJvD6rAzSeAgS993";
+        const apiVersion = "2023-11-01";
+        
+        // Search state
+        let currentQuery = '*';
+        let currentFilters = [];
+        let currentPage = 1;
+        let pageSize = 10;
+        
+        // Initialize search when page loads
+        window.addEventListener('load', function() {
+            console.log('Initializing Azure Search...');
+            setupSearchInterface();
+            performSearch(); // Load initial results
+        });
+        
+        function setupSearchInterface() {
+            // Create search box
+            const searchBox = document.getElementById('searchBox');
+            searchBox.innerHTML = `
+                <div style="position: relative;">
+                    <input type="text" id="searchInput" placeholder="Search properties..." 
+                           style="width: 100%; padding: 12px 40px 12px 16px; border: 2px solid #3498db; border-radius: 25px; font-size: 16px; outline: none;">
+                    <button id="searchButton" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); background: #3498db; color: white; border: none; border-radius: 20px; padding: 8px 16px; cursor: pointer;">Search</button>
+                </div>
+                <div id="suggestions" style="position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #ddd; border-radius: 0 0 8px 8px; max-height: 200px; overflow-y: auto; z-index: 1000; display: none;"></div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('searchInput').addEventListener('input', handleSearchInput);
+            document.getElementById('searchButton').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    hideSuggestions();
+                    performSearch();
+                }
+            });
+            
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.search-container')) {
+                    hideSuggestions();
+                }
+            });
+            
+            // Setup filters
+            setupFilters();
+        }
+        
+        function setupFilters() {
+            const filtersContainer = document.querySelector('.filters-container');
+            
+            // Add filter controls
+            filtersContainer.innerHTML = `
+                <h4>Property Details</h4>
+                <div class="filter-group">
+                    <label>Beds: <input type="number" id="bedsMin" placeholder="Min" style="width: 60px; margin: 0 5px;"> - <input type="number" id="bedsMax" placeholder="Max" style="width: 60px; margin: 0 5px;"></label>
+                </div>
+                <div class="filter-group">
+                    <label>Baths: <input type="number" id="bathsMin" placeholder="Min" style="width: 60px; margin: 0 5px;"> - <input type="number" id="bathsMax" placeholder="Max" style="width: 60px; margin: 0 5px;"></label>
+                </div>
+                <div class="filter-group">
+                    <label>Price: $<input type="number" id="priceMin" placeholder="Min" style="width: 80px; margin: 0 5px;"> - $<input type="number" id="priceMax" placeholder="Max" style="width: 80px; margin: 0 5px;"></label>
+                </div>
+                
+                <h4>Property Type</h4>
+                <div class="filter-group">
+                    <label><input type="checkbox" id="statusForSale"> For Sale</label>
+                    <label><input type="checkbox" id="statusSold"> Sold</label>
+                </div>
+                <div class="filter-group">
+                    <label><input type="checkbox" id="typeHouse"> House</label>
+                    <label><input type="checkbox" id="typeCondo"> Condo</label>
+                </div>
+                
+                <h4>Location</h4>
+                <div class="filter-group">
+                    <input type="text" id="cityFilter" placeholder="City" style="width: 100%; padding: 8px; margin: 5px 0;">
+                </div>
+                <div class="filter-group">
+                    <input type="text" id="regionFilter" placeholder="State/Region" style="width: 100%; padding: 8px; margin: 5px 0;">
+                </div>
+                
+                <button id="clearFilters" style="width: 100%; padding: 10px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;">Clear All Filters</button>
+            `;
+            
+            // Add filter event listeners
+            document.getElementById('clearFilters').addEventListener('click', clearAllFilters);
+            document.querySelectorAll('input[type="number"], input[type="text"], input[type="checkbox"]').forEach(input => {
+                input.addEventListener('change', performSearch);
+            });
+        }
+        
+        function handleSearchInput(e) {
+            const query = e.target.value;
+            if (query.length > 2) {
+                fetchSuggestions(query);
+            } else {
+                hideSuggestions();
+            }
+        }
+        
+        function fetchSuggestions(query) {
+            const suggestRequest = {
+                search: query,
+                suggesterName: "sg",
+                select: "number,street,city,region,countryCode",
+                top: 5
+            };
+            
+            fetch(`https://${serviceName}.${dnsSuffix}/indexes/${indexName}/docs/suggest?api-version=${apiVersion}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'api-key': apiKey
+                },
+                body: JSON.stringify(suggestRequest)
+            })
+            .then(response => response.json())
+            .then(data => {
+                displaySuggestions(data.value || [], query);
+            })
+            .catch(error => {
+                console.error('Suggestions error:', error);
+                hideSuggestions();
+            });
+        }
+        
+        function displaySuggestions(suggestions, query) {
+            const suggestionsDiv = document.getElementById('suggestions');
+            if (!suggestions || suggestions.length === 0) {
+                hideSuggestions();
+                return;
+            }
+            
+            const html = suggestions.map(suggestion => {
+                const address = `${suggestion.number || ''} ${suggestion.street || ''} ${suggestion.city || ''} ${suggestion.region || ''} ${suggestion.countryCode || ''}`.trim();
+                const searchText = highlightText(suggestion['@search.text'] || '', query);
+                
+                return `
+                    <div class="suggestion-item" onclick="selectSuggestion('${suggestion.text}')">
+                        <div class="suggestion-address">${address}</div>
+                        <div class="suggestion-text">${searchText}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            suggestionsDiv.innerHTML = html;
+            suggestionsDiv.style.display = 'block';
+        }
+        
+        function highlightText(text, query) {
+            if (!query) return text;
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+        
+        function selectSuggestion(text) {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.value = text;
+            hideSuggestions();
+            performSearch();
+        }
+        
+        function hideSuggestions() {
+            const suggestionsDiv = document.getElementById('suggestions');
+            suggestionsDiv.style.display = 'none';
+        }
+        
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            currentQuery = searchInput.value || '*';
+            currentPage = 1;
+            
+            console.log('Performing search:', currentQuery);
+            
+            // Build search request
+            const searchRequest = {
+                search: currentQuery,
+                count: true,
+                skip: (currentPage - 1) * pageSize,
+                top: pageSize,
+                facets: ['beds', 'baths', 'price', 'city', 'region', 'status', 'type'],
+                filter: buildFilterString()
+            };
+            
+            // Make API call
+            fetch(`https://${serviceName}.${dnsSuffix}/indexes/${indexName}/docs/search?api-version=${apiVersion}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'api-key': apiKey
+                },
+                body: JSON.stringify(searchRequest)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Search results:', data);
+                if (data.value && data.value.length > 0) {
+                    console.log('First property fields:', Object.keys(data.value[0]));
+                    console.log('First property data:', data.value[0]);
+                    
+                    // Look for image-related fields
+                    const fields = Object.keys(data.value[0]);
+                    const imageFields = fields.filter(field => 
+                        field.toLowerCase().includes('image') || 
+                        field.toLowerCase().includes('photo') || 
+                        field.toLowerCase().includes('picture') || 
+                        field.toLowerCase().includes('thumbnail') ||
+                        field.toLowerCase().includes('url')
+                    );
+                    console.log('Image-related fields found:', imageFields);
+                    
+                    // Show values of image fields
+                    imageFields.forEach(field => {
+                        console.log(`${field}:`, data.value[0][field]);
+                    });
+                }
+                displayResults(data);
+            })
+            .catch(error => {
+                console.error('Search error:', error);
+                document.getElementById('results').innerHTML = '<p style="color: red;">Error performing search: ' + error.message + '</p>';
+            });
+        }
+        
+        function buildFilterString() {
+            const filters = [];
+            
+            // Numeric filters
+            const bedsMin = document.getElementById('bedsMin').value;
+            const bedsMax = document.getElementById('bathsMax').value;
+            if (bedsMin) filters.push(`beds ge ${bedsMin}`);
+            if (bedsMax) filters.push(`beds le ${bedsMax}`);
+            
+            const bathsMin = document.getElementById('bathsMin').value;
+            const bathsMax = document.getElementById('bathsMax').value;
+            if (bathsMin) filters.push(`baths ge ${bathsMin}`);
+            if (bathsMax) filters.push(`baths le ${bathsMax}`);
+            
+            const priceMin = document.getElementById('priceMin').value;
+            const priceMax = document.getElementById('priceMax').value;
+            if (priceMin) filters.push(`price ge ${priceMin}`);
+            if (priceMax) filters.push(`price le ${priceMax}`);
+            
+            // String filters
+            if (document.getElementById('statusForSale').checked) filters.push(`status eq 'For Sale'`);
+            if (document.getElementById('statusSold').checked) filters.push(`status eq 'Sold'`);
+            if (document.getElementById('typeHouse').checked) filters.push(`type eq 'House'`);
+            if (document.getElementById('typeCondo').checked) filters.push(`type eq 'Condo'`);
+            
+            const city = document.getElementById('cityFilter').value;
+            if (city) filters.push(`city eq '${city}'`);
+            
+            const region = document.getElementById('regionFilter').value;
+            if (region) filters.push(`region eq '${region}'`);
+            
+            return filters.join(' and ');
+        }
+        
+        function displayResults(data) {
+            const resultsContainer = document.getElementById('results');
+            
+            if (!data.value || data.value.length === 0) {
+                resultsContainer.innerHTML = '<p style="text-align: center; padding: 40px; color: #666;">No properties found matching your criteria.</p>';
+                return;
+            }
+            
+            let html = `<div style="margin-bottom: 20px;"><strong>Found ${data['@odata.count']} properties</strong></div>`;
+            
+            data.value.forEach(property => {
+                // Use the thumbnail field from Azure Search
+                const imageUrl = property.thumbnail;
+                
+                html += `
+                    <div class="searchResults__result">
+                        <div class="col-xs-12 col-sm-3 col-md-3 result_img">
+                            <img class="img-responsive result_img" 
+                                 src="${imageUrl || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vIEltYWdlPC90ZXh0Pjwvc3ZnPg=='}" 
+                                 alt="Property image" 
+                                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjAwIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIEVycm9yPC90ZXh0Pjwvc3ZnPg=='"
+                                 style="width: 150px; height: 100px; object-fit: cover; border-radius: 4px;" />
+                        </div>
+                        <div class="col-xs-12 col-sm-9 col-md-9">
+                            <h4>${property.city || 'Unknown City'}</h4>
+                            <div class="resultDescription">
+                                <p><strong>Address:</strong> ${property.number || ''} ${property.street || ''}</p>
+                                <p><strong>Price:</strong> $${property.price ? property.price.toLocaleString() : 'N/A'}</p>
+                                <p><strong>Beds:</strong> ${property.beds || 'N/A'} | <strong>Baths:</strong> ${property.baths || 'N/A'}</p>
+                                <p><strong>Type:</strong> ${property.type || 'N/A'} | <strong>Status:</strong> ${property.status || 'N/A'}</p>
+                                <p>${property.description || 'No description available.'}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsContainer.innerHTML = html;
+            
+            // Add pagination
+            updatePager(data['@odata.count'] || 0);
+        }
+        
+        function updatePager(totalCount) {
+            const pagerDiv = document.getElementById('pager');
+            const totalPages = Math.ceil(totalCount / pageSize);
+            
+            if (totalPages <= 1) {
+                pagerDiv.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            
+            // Previous button
+            html += `<button ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">Previous</button>`;
+            
+            // Page numbers
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(totalPages, currentPage + 2);
+            
+            if (startPage > 1) {
+                html += `<button onclick="goToPage(1)">1</button>`;
+                if (startPage > 2) {
+                    html += `<span class="page-info">...</span>`;
+                }
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button ${i === currentPage ? 'style="background: #e74c3c;"' : ''} onclick="goToPage(${i})">${i}</button>`;
+            }
+            
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    html += `<span class="page-info">...</span>`;
+                }
+                html += `<button onclick="goToPage(${totalPages})">${totalPages}</button>`;
+            }
+            
+            // Next button
+            html += `<button ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">Next</button>`;
+            
+            // Page info
+            html += `<span class="page-info">Page ${currentPage} of ${totalPages} (${totalCount} total results)</span>`;
+            
+            pagerDiv.innerHTML = html;
+        }
+        
+        function goToPage(page) {
+            currentPage = page;
+            performSearch();
+        }
+        
+        function clearAllFilters() {
+            document.querySelectorAll('input[type="number"], input[type="text"]').forEach(input => input.value = '');
+            document.querySelectorAll('input[type="checkbox"]').forEach(input => input.checked = false);
+            performSearch();
+        }
+
+        // Background image cycling functionality
+        const backgroundImages = [
+            'images/luxury-home-bg.jpg',
+            'images/modern-house-bg.jpg',
+            'images/condo-bg.jpg',
+            'images/suburban-home-bg.jpg',
+            'images/real-estate-bg.jpg'
+        ];
+        
+        let currentImageIndex = 0;
+        
+        // Function to change background image (forward)
+        function changeBackgroundImage() {
+            currentImageIndex = (currentImageIndex + 1) % backgroundImages.length;
+            updateBackgroundImage();
+        }
+        
+        // Function to change background image (backward)
+        function changeBackgroundImageBackward() {
+            currentImageIndex = (currentImageIndex - 1 + backgroundImages.length) % backgroundImages.length;
+            updateBackgroundImage();
+        }
+        
+        // Function to update the background image
+        function updateBackgroundImage() {
+            const facetPanel = document.querySelector('.facetPanel');
+            facetPanel.style.backgroundImage = `url('${backgroundImages[currentImageIndex]}')`;
+        }
+        
+        // Add click events to navigation buttons
+        document.getElementById('prevImage').addEventListener('click', changeBackgroundImageBackward);
+        document.getElementById('nextImage').addEventListener('click', changeBackgroundImage);
+        
+        // Add click event to navbar brand
+        document.querySelector('.navbar-brand').addEventListener('click', changeBackgroundImage);
+        
+        // Make navbar brand look clickable
+        document.querySelector('.navbar-brand').style.cursor = 'pointer';
+        document.querySelector('.navbar-brand').style.transition = 'opacity 0.3s ease';
+        
+        // Add hover effect
+        document.querySelector('.navbar-brand').addEventListener('mouseenter', function() {
+            this.style.opacity = '0.8';
+        });
+        
+        document.querySelector('.navbar-brand').addEventListener('mouseleave', function() {
+            this.style.opacity = '1';
+        });
+
+        // Show current time function
+        document.getElementById('timeButton').addEventListener('click', function() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const currentTime = `${hours}:${minutes}`;
+            
+            // Create simple popup
+            const popup = document.createElement('div');
+            popup.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: white;
+                border: 2px solid #3498db;
+                border-radius: 8px;
+                padding: 30px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                z-index: 1000;
+                text-align: center;
+                font-size: 24px;
+                color: #333;
+            `;
+            
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+            `;
+            
+            popup.innerHTML = `
+                <div style="margin-bottom: 20px; font-weight: bold;">Current Time</div>
+                <div style="font-size: 32px; color: #3498db; margin-bottom: 20px;">${currentTime}</div>
+                <button onclick="document.body.removeChild(this.closest('div').previousElementSibling); document.body.removeChild(this.closest('div'));" 
+                        style="background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 16px;">
+                    Close
+                </button>
+            `;
+            
+            document.body.appendChild(overlay);
+            document.body.appendChild(popup);
+        });
+</script>
+</body>
+</html>

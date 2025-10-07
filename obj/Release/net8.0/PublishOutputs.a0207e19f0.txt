@@ -1,0 +1,7 @@
+C:\Users\maxeb\source\repos\FL2025-Assignment2-meberle\FL2025-Assignment2-meberle\obj\Release\net8.0\PubTmp\Out\FL2025-Assignment2-meberle.exe
+C:\Users\maxeb\source\repos\FL2025-Assignment2-meberle\FL2025-Assignment2-meberle\obj\Release\net8.0\PubTmp\Out\appsettings.Development.json
+C:\Users\maxeb\source\repos\FL2025-Assignment2-meberle\FL2025-Assignment2-meberle\obj\Release\net8.0\PubTmp\Out\appsettings.json
+C:\Users\maxeb\source\repos\FL2025-Assignment2-meberle\FL2025-Assignment2-meberle\obj\Release\net8.0\PubTmp\Out\FL2025-Assignment2-meberle.dll
+C:\Users\maxeb\source\repos\FL2025-Assignment2-meberle\FL2025-Assignment2-meberle\obj\Release\net8.0\PubTmp\Out\FL2025-Assignment2-meberle.deps.json
+C:\Users\maxeb\source\repos\FL2025-Assignment2-meberle\FL2025-Assignment2-meberle\obj\Release\net8.0\PubTmp\Out\FL2025-Assignment2-meberle.runtimeconfig.json
+C:\Users\maxeb\source\repos\FL2025-Assignment2-meberle\FL2025-Assignment2-meberle\obj\Release\net8.0\PubTmp\Out\FL2025-Assignment2-meberle.pdb

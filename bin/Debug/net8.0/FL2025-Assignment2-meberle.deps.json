@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "FL2025-Assignment2-meberle/1.0.0": {
+        "runtime": {
+          "FL2025-Assignment2-meberle.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "FL2025-Assignment2-meberle/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

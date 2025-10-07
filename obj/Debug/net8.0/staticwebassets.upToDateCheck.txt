@@ -1,0 +1,8 @@
+wwwroot\index.html
+wwwroot\images\suburban-home-bg.jpg
+wwwroot\style.css
+wwwroot\images\real-estate-bg.jpg
+wwwroot\script.js
+wwwroot\images\modern-house-bg.jpg
+wwwroot\images\luxury-home-bg.jpg
+wwwroot\images\condo-bg.jpg
